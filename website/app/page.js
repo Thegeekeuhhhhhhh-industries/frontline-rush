@@ -5,8 +5,17 @@ const features = [
   ['Pick the right gate', 'Add, multiply or avoid. Every choice changes the size of your squad.'],
   ['Beat the boss', 'Each level ends in a bigger boss. Grab gun crates to hit harder.'],
   ['3D, made for phones', 'Low-poly 3D, one-finger controls, and short levels you can play anywhere.'],
-  ['Shop & skins', 'Earn coins, then upgrade your starting squad, your gun and your squad colours.'],
+  ['Power-ups & airstrikes', 'Grab shields, rapid fire and coin magnets, then call in a jet when things get rough.'],
+  ['Four worlds, four enemy types', 'Fight runners, shield troops and brutes across grassland, desert, snow and night.'],
+  ['Stars, missions & skins', 'Earn three stars per level, complete missions and spend coins on upgrades and uniforms.'],
   ['Free, no real-money purchases', 'Coins are earned by playing. Progress is saved on your device.'],
+];
+
+const shots = [
+  ['gates', 'A squad running toward two gates, choosing which boost to take'],
+  ['enemies', 'Shield troops, runners and a giant brute charging the squad at night'],
+  ['boss', 'An airstrike hitting a blue robot boss in the desert'],
+  ['snow', 'The squad crossing a snowy forest road'],
 ];
 
 export default function Home() {
@@ -20,6 +29,9 @@ export default function Home() {
           {site.playStore ? <a className="btn ghost" href={site.playStore}>Get it on Google Play</a> : <span className="btn ghost" aria-disabled="true">Google Play: coming soon</span>}
           {site.playWeb ? <a className="btn ghost" href={site.playWeb}>Try it on web</a> : <span className="btn ghost" aria-disabled="true">Web: coming soon</span>}
         </p>
+      </section>
+      <section className="shots" aria-label="Screenshots">
+        {shots.map(([n, alt]) => <img key={n} src={`/${n}.webp`} alt={alt} width={620} height={1342} />)}
       </section>
       <section className="section" aria-labelledby="f">
         <h2 id="f">Features</h2>
