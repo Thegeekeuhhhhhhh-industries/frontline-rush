@@ -4,19 +4,22 @@ A free 3D squad-runner for mobile. Steer your squad, shoot the gates to boost th
 
 Made by **Thegeekeuhhhhhhh Industries** ([Thegeekeuhhhhhhh](https://www.thegeekeuhhhhhhh.dev)).
 
-![Gameplay: gates, enemies, boss fight and snow level](docs/gameplay.webp)
+![Gameplay in four worlds: Cherry Valley, Volcano, Coral Coast and a Neon City boss fight](docs/gameplay.webp)
 
 ## Features
 
 - One-finger controls: drag to steer, the squad fires automatically
 - Gates that add, multiply or subtract soldiers, and that your shots can upgrade
-- Four enemy types: grunts, fast runners (level 2), shield troops (level 3) and giant brutes (level 4)
+- 120 levels in 12 worlds of 10 levels, each world with its own scenery, sky, weather, music key, favourite enemy and world boss
+- No last level: after level 120 the worlds return in new colours, forever
+- Eight enemy types that arrive over time, from grunts and runners to bombers, treasure guards and titans
+- Special levels in every world: a gold rush (5th), a horde (8th) and a world boss (10th)
 - Power-ups (rapid fire, shield, coin magnet) and weapon crates
 - Airstrike: defeat enemies to charge it, then tap the jet button (or press Space)
-- Five boss designs; from level 3 they call in reinforcements
-- Level select with three stars per level, missions and a 7-day daily reward
-- Low-poly 3D graphics with [three.js](https://threejs.org/): four worlds, real-time shadows (can be turned off in Settings)
-- Shop: five upgrades and eight squad uniforms
+- Bosses call in reinforcements and, later on, fire barrages with one safe lane
+- World map with three stars per level, endless missions and a daily reward that grows every week in a row
+- Low-poly 3D graphics with [three.js](https://threejs.org/), with real-time shadows (can be turned off in Settings)
+- Shop: six upgrades with no maximum level and an endless list of squad uniforms
 - Coins are earned by playing, with no real-money purchases
 - Progress saved on the device (`localStorage`), no account and no data collected
 
@@ -102,17 +105,19 @@ The `.aab` is created in `android/app/build/outputs/bundle/release/`.
 
 Everything is in `www/index.html`:
 
-- **Levels:** the `gen(L)` function (gate values, enemy health, boss health)
-- **Balance:** `update(dt)` (fire rate, damage, speeds)
-- **Shop:** `skins` and the `shop()` function (prices and limits)
+- **Worlds:** `THEMES` (add an entry to add a world; `themeOf()` recolours them after the last one)
+- **Levels:** `genLevel(L)` (road layout) and `gateVal()` (gate values)
+- **Difficulty:** `refDps(L)`, the damage a player is expected to have at level L. `bossHp()` and `unitHp()` follow it. `mercy()` weakens a level after repeated losses
+- **Shop:** `UPS` and the `up…()` functions next to it (effects and prices), `SKINS` and `skinOf()` (uniforms)
 - **Enemies and power-ups:** `ETYPES`, `pickType()` and `POWER`
 - **Missions and daily reward:** `MISSIONS` and `DAILY`
-- **Look:** `THEMES` (world colours), `RG` (soldier models), `buildBoss()` and `paintSky()`
+- **Look:** `placeProps()` (scenery), `RG` (soldier models), `buildBoss()` and `paintSky()`
 
 ## Roadmap
 
 - [x] Sound effects and music
 - [x] More enemy types
+- [x] More worlds and endless levels
 - [ ] More weapons
 - [ ] Custom 3D models
 - [ ] Leaderboard
