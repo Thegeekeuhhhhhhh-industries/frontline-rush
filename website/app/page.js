@@ -6,8 +6,8 @@ const features = [
   ['Beat the boss', 'Each level ends in a bigger boss. Grab gun crates to hit harder.'],
   ['3D, made for phones', 'Low-poly 3D, one-finger controls, and short levels you can play anywhere.'],
   ['Power-ups & airstrikes', 'Grab shields, rapid fire and coin magnets, then call in a jet when things get rough.'],
-  ['Four worlds, four enemy types', 'Fight runners, shield troops and brutes across grassland, desert, snow and night.'],
-  ['Stars, missions & skins', 'Earn three stars per level, complete missions and spend coins on upgrades and uniforms.'],
+  ['120 levels, 12 worlds', 'From grasslands to a volcano, a neon city and the red planet, each with its own world boss.'],
+  ['It never ends', 'After level 120 the worlds return in new colours. Upgrades, missions and uniforms have no limit either.'],
   ['Free, no real-money purchases', 'Coins are earned by playing. Progress is saved on your device.'],
 ];
 
@@ -16,6 +16,10 @@ const shots = [
   ['enemies', 'Shield troops, runners and a giant brute charging the squad at night'],
   ['boss', 'An airstrike hitting a blue robot boss in the desert'],
   ['snow', 'The squad crossing a snowy forest road'],
+  ['cherry', 'Pink cherry trees and falling petals along the road in Cherry Valley'],
+  ['volcano', 'The squad running between lava fields toward an erupting volcano'],
+  ['coast', 'A beach road lined with palm trees and turquoise water'],
+  ['neon', 'The Neon Overlord, a crowned robot boss, in front of a night skyline'],
 ];
 
 export default function Home() {
