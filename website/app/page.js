@@ -7,7 +7,8 @@ const features = [
   ['3D, made for phones', 'Low-poly 3D, one-finger controls, and short levels you can play anywhere.'],
   ['Power-ups & airstrikes', 'Grab shields, rapid fire and coin magnets, then call in a jet when things get rough.'],
   ['120 levels, 12 worlds', 'From grasslands to a volcano, a neon city and the red planet, each with its own world boss.'],
-  ['It never ends', 'After level 120 the worlds return in new colours. Upgrades, missions and uniforms have no limit either.'],
+  ['Quests, ranks & badges', 'Quest XP raises your rank and unlocks weapons, sidekicks, glowing uniforms and badges for your flag.'],
+  ['It never ends', 'After level 120 the worlds return in new colours. Upgrades, quests and ranks have no limit either.'],
   ['Free, no real-money purchases', 'Coins are earned by playing. Progress is saved on your device.'],
 ];
 
