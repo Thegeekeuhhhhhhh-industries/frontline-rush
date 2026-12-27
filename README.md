@@ -17,7 +17,10 @@ Made by **Thegeekeuhhhhhhh Industries** ([Thegeekeuhhhhhhh](https://www.thegeeke
 - Power-ups (rapid fire, shield, coin magnet) and weapon crates
 - Airstrike: defeat enemies to charge it, then tap the jet button (or press Space)
 - Bosses call in reinforcements and, later on, fire barrages with one safe lane
-- World map with three stars per level, endless missions and a daily reward that grows every week in a row
+- World map with three stars per level and a daily reward that grows every week in a row
+- Quests: daily quests with a chest, field quests in three rarities, and story operations. They pay coins and quest XP
+- Endless military ranks: quest XP unlocks four more weapons, four sidekicks, two power-ups, glowing elite uniforms, free upgrades and coins
+- 15 badges with endless tiers; your squad carries the one you choose on its flag
 - Low-poly 3D graphics with [three.js](https://threejs.org/), with real-time shadows (can be turned off in Settings)
 - Shop: six upgrades with no maximum level and an endless list of squad uniforms
 - Coins are earned by playing, with no real-money purchases
@@ -110,7 +113,9 @@ Everything is in `www/index.html`:
 - **Difficulty:** `refDps(L)`, the damage a player is expected to have at level L. `bossHp()` and `unitHp()` follow it. `mercy()` weakens a level after repeated losses
 - **Shop:** `UPS` and the `up…()` functions next to it (effects and prices), `SKINS` and `skinOf()` (uniforms)
 - **Enemies and power-ups:** `ETYPES`, `pickType()` and `POWER`
-- **Missions and daily reward:** `MISSIONS` and `DAILY`
+- **Quests:** `QUESTS` (goals), `RARE` (rarities), `OPS` (story operations) and `DAILY` (daily reward)
+- **Ranks and gear:** `rankXp()` and `rankReward()`, `WEAPONS`, `PALS` (sidekicks), `ELITES` (uniforms)
+- **Badges:** `BADGES`; to count something new, call `track('id', n)`
 - **Look:** `placeProps()` (scenery), `RG` (soldier models), `buildBoss()` and `paintSky()`
 
 ## Roadmap
@@ -118,7 +123,8 @@ Everything is in `www/index.html`:
 - [x] Sound effects and music
 - [x] More enemy types
 - [x] More worlds and endless levels
-- [ ] More weapons
+- [x] More weapons
+- [x] Quests, ranks and badges
 - [ ] Custom 3D models
 - [ ] Leaderboard
 - [ ] Google Play release
