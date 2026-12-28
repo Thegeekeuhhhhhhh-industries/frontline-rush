@@ -97,10 +97,26 @@ This file is specific to your computer and is not committed.
 1. Set a unique `appId` in `capacitor.config.ts` and a matching `applicationId` in `android/app/build.gradle`. It cannot be changed after publishing.
 2. Increase `versionCode` (and `versionName`) in `android/app/build.gradle` for every upload.
 3. Check that `targetSdkVersion` and `compileSdkVersion` meet Google Play's current requirement.
-4. In Android Studio: **Build → Generate Signed App Bundle / APK → Android App Bundle**, choose your keystore, then the **release** variant.
-5. Upload the generated `.aab` in Google Play Console.
+4. Create `android/keystore.properties` (ignored by git) with your upload key:
 
-The `.aab` is created in `android/app/build/outputs/bundle/release/`.
+   ```
+   storeFile=/absolute/path/to/upload-key.jks
+   storePassword=...
+   keyAlias=upload
+   keyPassword=...
+   ```
+
+5. Build the signed bundle:
+
+   ```bash
+   cd src
+   npx cap sync android
+   cd android && ./gradlew bundleRelease
+   ```
+
+6. Upload the generated `.aab` in Google Play Console.
+
+The `.aab` is created in `android/app/build/outputs/bundle/release/`. Without `keystore.properties`, the build works but is not signed.
 
 **Never commit your keystore (`.jks`) or its passwords.** Back them up separately.
 
