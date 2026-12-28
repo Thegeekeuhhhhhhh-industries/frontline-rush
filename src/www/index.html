@@ -2087,6 +2087,16 @@ $('resMain').onclick=function(){$('result').hidden=true;if(G.victory)G.L++;begin
 $('resHome').onclick=function(){SFX.click();showTitle();};
 $('resShop').onclick=function(){$('result').hidden=true;showTitle();openShop();};
 
+/* Android back button: close the top window, or pause. Returns false when there is nothing left to close */
+window.onBackKey=function(){
+  if($('unlock').hidden){
+    var open=['settings','daily','missions','levels','shop'].filter(function(id){return !$(id).hidden;})[0];
+    if(open){SFX.click();$(open).hidden=true;return true;}
+  }else{$($('unClose').hidden?'unGo':'unClose').click();return true;}
+  if(G.state==='play'){if(G.paused)resumeGame();else pauseGame();return true;}
+  if(G.state==='result'){$('resHome').click();return true;}
+  return G.state!=='title';
+};
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){persist();if(G.state==='play')pauseGame();if(AC)AC.suspend();}
   else if(AC)AC.resume();
