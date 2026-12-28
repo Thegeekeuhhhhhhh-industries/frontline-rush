@@ -10,5 +10,5 @@ export const site = {
   url: 'https://www.thegeekeuhhhhhhh.dev',
   playWeb: '',
   playStore: '',
-  updated: '15 November 2026',
+  updated: '28 December 2026',
 };
